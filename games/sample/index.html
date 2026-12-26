@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5초 탭</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="home" hidden>
+    <h1>5초 탭</h1>
+    <p>첫 번째 탭부터 5초를 잽니다.<br>키보드는 스페이스 바를 쓰세요.</p>
+    <p>최고 기록 <strong id="best">0</strong>회</p>
+    <button id="start">시작</button>
+  </section>
+  <section id="play" hidden>
+    <p id="status"></p>
+    <button id="tap">0</button>
+    <button id="retry">다시</button>
+    <button id="back">처음으로</button>
+  </section>
+  <script src="game.js"></script>
+</body>
+</html>

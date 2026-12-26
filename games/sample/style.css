@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: #ffd166;
+  color: #2b2118;
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  text-align: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+section { display: grid; min-height: 100%; place-content: center; justify-items: center; gap: 12px; padding: 16px; }
+section[hidden] { display: none; }
+h1, p { margin: 0; line-height: 1.5; }
+button {
+  min-width: 140px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: #2b2118;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+#tap {
+  width: min(56vw, 45vh, 260px);
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c8401a;
+  font-size: 3rem;
+  font-weight: 700;
+}
+#tap:active { background: #a83312; }
+#tap:disabled { background: #8a7a5c; }
