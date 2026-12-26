@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>햄버거 게임 그래픽 후보</title>
+<meta name="claude:search" content="햄버거 가게 미니게임의 도트 그래픽 초안. 동물 손님, 햄버거와 재료, 매장 배경을 각각 A, B, C 세 안으로 보여 주고 직접 섞어 게임 화면으로 확인한다. 픽셀 아트 스타일 시안, 스프라이트 시트.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc83d,#2b1530);--ink:light-dark(#35162c,#ffeecb);--pane:light-dark(#fff4d9,#3f2145);--red:light-dark(#c22f28,#ff7a62);--on:light-dark(#fff,#2b1530);--mat:#a9cfc0;--matink:#2b1530}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3,legend,button,label b,.px{font-family:Galmuri11,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px}
+h3{font-size:20px;margin:0}
+p{margin:0;max-width:62ch}
+.awn{height:28px;background:repeating-linear-gradient(90deg,#d8362f 0 40px,#fff4d9 40px 80px)}
+.in{max-width:1180px;margin:auto;padding:24px 16px}
+header.in{display:grid;gap:16px}
+#scene{display:block;width:100%;height:auto;border:4px solid var(--ink);background:#333}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 6px;font-weight:700}
+.opts{display:flex;gap:6px}
+.opts label{flex:1;cursor:pointer;position:relative}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opts b{display:grid;place-items:center;min-height:46px;padding:4px;border:3px solid var(--ink);background:var(--pane);font-size:15px;text-align:center;line-height:1.2}
+.opts :checked+b{background:var(--red);color:var(--on)}
+.opts :focus-visible+b,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pick{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+button{min-height:46px;padding:0 18px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;cursor:pointer}
+section{background:var(--pane)}section:nth-of-type(even){background:var(--bg)}
+section>.in{padding-block:48px;display:grid;gap:28px}
+.cand{display:grid;gap:10px}
+.cand>div:first-child{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.tag{background:var(--red);color:var(--on);font-size:14px;padding:2px 8px}
+.mat{background:var(--mat);color:var(--matink);padding:16px 12px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--c,110px),1fr));gap:12px 8px;align-items:end}
+figure{margin:0;display:grid;justify-items:center;gap:4px;text-align:center}
+figcaption{font-size:14px;line-height:1.35}
+.s{display:block;image-rendering:pixelated;background-repeat:no-repeat;flex:none}
+.shops{display:grid;gap:28px}.shops img{display:block;width:100%;image-rendering:pixelated;grid-area:1/1}
+.stack{display:grid;border:4px solid var(--ink)}
+</style>
+</head>
+<body>
+<div class="awn"></div>
+<header class="in">
+  <div><h1>햄버거 게임 그래픽 후보</h1><p>손님, 버거, 매장을 각각 골라 섞어 보세요. 세 가지는 어떤 조합으로도 맞물립니다.</p></div>
+  <canvas id="scene" width="1280" height="720" role="img" aria-label="고른 조합으로 그린 게임 화면"></canvas>
+  <div class="ctl" id="ctl"></div>
+  <div class="pick"><span class="px" id="now" aria-live="polite"></span><button id="copy">고른 조합 복사</button></div>
+</header>
+<section><div class="in"><div><h2>손님</h2><p>기획의 특수 손님마다 동물을 하나씩 정했습니다. 표정은 기본, 기쁨, 초조, 화남 네 가지입니다.</p></div><div id="cust" class="shops"></div></div></section>
+<section><div class="in"><div><h2>햄버거와 사이드</h2><p>모든 버거는 낱장 재료를 쌓아 만든 그림이라 게임에서 그대로 조립할 수 있습니다. 숫자는 해금 레벨입니다.</p></div><div id="food" class="shops"></div></div></section>
+<section><div class="in"><div><h2>매장</h2><p>배경과 카운터를 따로 그려 그 사이에 손님이 섭니다.</p></div><div id="shop" class="shops"></div></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),AB=['A','B','C'];
+const WHO=[['강아지','기본 손님'],['토끼','급한 손님'],['햄스터','단체 주문'],['고양이','까다로운 손님'],['여우','음식 평론가'],['곰','심사단'],['사자','심사단'],['부엉이','심사단']];
+const MOOD=['기본','기쁨','초조','화남'];
+const MENU=[['기본 버거',1],['치즈버거',2],['토마토 마요',3],['클래식',5],['베이컨 더블',7],['칠리 치킨 에그',9]];
+const ING=['구운 아래빵','구운 윗빵','안 구운 아래빵','안 구운 윗빵','패티: 생','패티: 덜 익음','패티: 딱 좋음','패티: 탐','치킨 패티','양상추','치즈','토마토','양파','피클','베이컨','계란','케첩','마요네즈','머스타드','바비큐','칠리'];
+const SIDE=[['콜라',4],['감자튀김',6],['치즈볼',8],['사이다',8],['밀크셰이크',10]];
+const CS={A:[48,56],B:[48,72],C:[28,36]};
+const T={
+ cust:{A:['통통 흉상','머리가 큰 2등신. 표정이 가장 크게 보여 기다림과 화남을 바로 알아챕니다. 한 화면에 3명.',1],B:['멋쟁이 상반신','반쯤 감은 눈과 재킷. 개성이 강하지만 얼굴이 작아집니다. 한 화면에 3명.'],C:['꼬마 전신','걸어 들어오고 줄을 서는 모습까지 보입니다. 표정은 단순합니다. 한 화면에 5명.']},
+ food:{A:['옆모습','층이 또렷해 무엇을 몇 장 쌓았는지 한눈에 셉니다. 조립과 채점에 가장 유리합니다.',1],B:['비스듬한 모습','윗면이 보여 가장 먹음직스럽고 그릴에도 어울립니다. 쌓으면 얇은 재료가 일부 가려집니다.'],C:['미니','외곽선 없는 작은 버거. 말풍선과 주문표에 좋지만 재료 구분이 약합니다.']},
+ shop:{A:['골목 수제버거집','낮, 벽돌과 나무. 배경이 차분해 손님과 버거가 가장 잘 보입니다.',1],B:['네온 다이너','밤, 네온과 체크 바닥. 가장 화려하고 후반 레벨이나 무한 모드에 어울립니다.'],C:['숲속 푸드트럭','트럭 창 너머로 캠핑장이 보입니다. 동물 손님과 이야기가 가장 잘 맞습니다.']}};
+const SHORT={cust:['통통','멋쟁이','꼬마'],food:['옆모습','비스듬','미니'],shop:['골목집','네온','트럭'],mood:MOOD};
+const spr=(f,cw,ch,cols,rows,i,z,alt)=>`<span class="s" role="img" aria-label="${alt}" style="width:${cw*z}px;height:${ch*z}px;background-image:url(${f});background-size:${cw*cols*z}px ${ch*rows*z}px;background-position:-${i%cols*cw*z}px -${(i/cols|0)*ch*z}px"></span>`;
+const fig=(s,c)=>`<figure>${s}<figcaption>${c}</figcaption></figure>`;
+const cand=(g,k,h)=>`<div class="cand"><div><h3>${k}. ${T[g][k][0]}</h3>${T[g][k][2]?'<span class="tag px">추천</span>':''}<p>${T[g][k][1]}</p></div>${h}</div>`;
+$('cust').innerHTML=AB.map(k=>{const [w,h]=CS[k],f=`customers-${k}.png`,z=k=='C'?3:2;return cand('cust',k,`<div class="mat"><div class="row">${WHO.map((n,i)=>fig(spr(f,w,h,8,4,i,z,n[0]),`${n[0]}<br>${n[1]}`)).join('')}</div><div class="row">${[0,3].flatMap(a=>MOOD.map((m,j)=>fig(spr(f,w,h,8,4,j*8+a,z,WHO[a][0]+' '+m),m))).join('')}</div></div>`)}).join('');
+$('food').innerHTML=AB.map(k=>cand('food',k,`<div class="mat"><div class="row" style="--c:${k=='C'?160:130}px">${MENU.map((m,i)=>fig(spr(`burgers-${k}.png`,52,64,6,1,i,k=='C'?3:2,m[0]),`${m[0]} · ${m[1]}`)).join('')}</div><div class="row" style="--c:${k=='C'?160:110}px">${ING.map((n,i)=>fig(spr(`layers-${k}.png`,52,30,7,3,i,k=='C'?3:2,n),n)).join('')}</div><div class="row">${SIDE.map((n,i)=>fig(spr(`sides-${k}.png`,28,36,5,1,i,2,n[0]),`${n[0]} · ${n[1]}`)).join('')}</div></div>`)).join('');
+$('shop').innerHTML=AB.map(k=>cand('shop',k,`<div class="stack"><img src="shop-${k}-back.png" alt="${T.shop[k][0]} 배경"><img src="shop-${k}-front.png" alt=""></div>`)).join('');
+const st={cust:'A',food:'A',shop:'A',mood:'0'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('burger:draft')||'{}'))}catch{}
+$('ctl').innerHTML=[['cust','손님'],['food','버거'],['shop','매장'],['mood','표정']].map(([g,n])=>`<fieldset><legend>${n}</legend><div class="opts">${SHORT[g].map((s,i)=>{const v=g=='mood'?i:AB[i];return `<label><input type="radio" id="${g}-${v}" name="${g}" value="${v}"${st[g]==v?' checked':''}><b>${g=='mood'?'':v+' '}${s}</b></label>`}).join('')}</div></fieldset>`).join('');
+const img={},load=n=>img[n]??=new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=n+'.png'});
+const label=()=>`손님 ${st.cust}, 버거 ${st.food}, 매장 ${st.shop}`;
+async function draw(){
+  $('now').textContent=label();const key=JSON.stringify(st);
+  const [bk,fr,cu,bu,si]=await Promise.all([`shop-${st.shop}-back`,`shop-${st.shop}-front`,`customers-${st.cust}`,`burgers-${st.food}`,`sides-${st.food}`].map(load));
+  if(key!=JSON.stringify(st))return;
+  const x=$('scene').getContext('2d');x.setTransform(4,0,0,4,0,0);x.imageSmoothingEnabled=false;x.drawImage(bk,0,0);
+  const [w,h]=CS[st.cust],m=+st.mood,list=st.cust=='C'?[[1,66],[0,104],[2,142],[4,180],[3,218]]:[[1,54],[0,136],[3,218]],base={A:144,B:152,C:137}[st.cust];
+  for(const [a,px] of list)x.drawImage(cu,a*w,m*h,w,h,px,base-h,w,h);
+  x.drawImage(fr,0,0);
+  for(const [i,px] of [[1,93],[4,176]])x.drawImage(bu,i*52,0,52,64,px,98,52,64);
+  x.drawImage(si,28,0,28,36,62,126,28,36);x.drawImage(si,0,0,28,36,150,128,28,36);
+}
+$('ctl').addEventListener('change',e=>{st[e.target.name]=e.target.value;try{localStorage.setItem('burger:draft',JSON.stringify(st))}catch{}draw()});
+$('copy').addEventListener('click',async e=>{const b=e.target;try{await navigator.clipboard.writeText(label());b.textContent='복사했습니다'}catch{b.textContent='왼쪽 글을 직접 복사해 주세요'}setTimeout(()=>b.textContent='고른 조합 복사',1800)});
+draw();
+}
+</script>
+</body>
+</html>
