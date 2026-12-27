@@ -4,5 +4,11 @@
     "title": "5초 탭",
     "description": "5초 동안 버튼을 최대한 많이 누르세요.",
     "thumbnail": "thumbnail.svg"
+  },
+  {
+    "slug": "hamburger",
+    "title": "햄버거 가게",
+    "description": "동물 손님의 주문대로 햄버거를 만들고 가게를 키우세요. 가로 화면 권장.",
+    "thumbnail": "thumbnail.png"
   }
 ]
