@@ -147,8 +147,8 @@ function board(t){const fall=CFG.levels[level].fall;
     g.globalAlpha=d<-.04?Math.max(0,1+(d+.04)*10):1;ART.draw(g,'note-'+NAME[n.lane],laneX(n.lane),LY-(LY-y0)*d/fall,R*4);g.globalAlpha=1}
   g.fillStyle='#fffdf8';g.fillRect(BX,0,BW,HUD);
   // 아래 캐릭터
-  const ph=H-LY,cr=Math.min(LW*.25,ph*.2,27),small=ph<90,cy=small?H-cr*1.3:LY+ph*.56;
-  for(let i=0;i<4;i++){const face=press[i]<.16?'hit':sad[i]<.5?'miss':st.combo>=20?'cheer':blink(t,i)?'blink':'idle';ART.draw(g,`char-${NAME[i]}-${face}`,laneX(i),cy+cr*.25,cr*3.7);g.fillStyle=INK;f(18);g.fillText(CFG.lanes[i].key,laneX(i)+(small?cr*2.1:0),H-Math.max(6,ph*.06))}
+  const ph=H-LY,cr=Math.min(LW*.25,ph*.2,27),small=ph<120,cy=small?H-cr*1.6:LY+ph*.56;
+  for(let i=0;i<4;i++){const face=press[i]<.16?'hit':sad[i]<.5?'miss':st.combo>=20?'cheer':blink(t,i)?'blink':'idle';ART.draw(g,`char-${NAME[i]}-${face}`,laneX(i)-(small?cr*.6:0),cy+cr*.25,cr*3.7);g.fillStyle=INK;f(18);g.fillText(CFG.lanes[i].key,laneX(i)+(small?cr*1.5:0),H-Math.max(6,ph*.06))}
   for(const p of parts)ART.draw(g,`burst-${NAME[p.lane]}-${Math.min(4,1+(p.l/.07|0))}`,laneX(p.lane),LY,R*5);
   if(word&&word.t<.5&&!counting){const k='judge-'+word.j.id;ART.draw(g,k,W/2,mid+58,46*ART.ratio(k))}
   const c=counting||(t<0?Math.min(CFG.countdown,Math.ceil(-t)):0);if(c){f(120);g.lineWidth=14;g.lineJoin='round';g.strokeStyle='#fffdf8';g.fillStyle=INK;g.strokeText(c,W/2,mid+30);g.fillText(c,W/2,mid+30)}}
