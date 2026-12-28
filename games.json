@@ -10,5 +10,11 @@
     "title": "햄버거 가게",
     "description": "동물 손님의 주문대로 햄버거를 만들고 가게를 키우세요. 가로 화면 권장.",
     "thumbnail": "thumbnail.png"
+  },
+  {
+    "slug": "toktok-beat",
+    "title": "톡톡비트",
+    "description": "떨어지는 젤리를 음악에 맞춰 톡톡 치는 60초 리듬게임.",
+    "thumbnail": "thumbnail.svg"
   }
 ]
