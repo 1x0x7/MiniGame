@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>톡톡비트</title>
+<meta name="claude:search" content="위에서 떨어지는 젤리를 음악에 맞춰 네 키(D F J K)나 터치로 치는 60초 리듬 미니게임. 쉬움과 보통 두 난이도가 있고 점수, 콤보, 등급을 보여 준다. 크림색 바탕에 헤드폰 쓴 동그라미, 푸딩 네모, 새싹 세모, 별 단 마름모 젤리 캐릭터가 나온다. A four-lane falling-note browser rhythm game with a chiptune track, similar to DJMAX or osu!mania.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="stage">
+<canvas id="cv" role="img" aria-label="네 개의 레인과 젤리 캐릭터"></canvas>
+<section id="menu" class="view"><h1><img id="logo" alt="톡톡비트"></h1><p>떨어지는 젤리를 박자에 맞춰 톡!</p><div class="cast"></div>
+<div class="box"><fieldset class="seg" id="levels" aria-label="난이도"></fieldset>
+<p id="how">선에 닿는 순간 D F J K 키를 누르거나 레인을 터치하세요.</p>
+<button class="go" id="start">시작</button>
+<div class="set"><label for="vol">음량</label><input id="vol" type="range" min="0" max="100"><span>싱크</span><div class="sync"><button id="minus" aria-label="싱크 10밀리초 줄이기">−</button><output id="off"></output><button id="plus" aria-label="싱크 10밀리초 늘리기">+</button></div></div></div></section>
+<div id="hud" hidden><div><span id="score">0</span><button id="stop">일시정지</button></div><span id="bar"><i id="fill"></i></span></div>
+<section id="result" class="view" hidden><p id="grade"></p><p id="total"></p><p id="note"></p><div class="cast"></div>
+<div class="box"><dl id="stats"></dl><p id="tip"></p><button id="fix">싱크에 반영하기</button><div class="two"><button id="home">처음으로</button><button id="again" style="background:var(--c2)">다시 하기</button></div></div></section>
+<div id="pause" hidden><h2>일시정지</h2><button id="resume" style="background:var(--c2)">이어 하기</button><button id="retry">다시 하기</button><button id="quit">처음으로</button></div>
+</main>
+<script src="art.js"></script>
+<script src="game.js"></script></body></html>
