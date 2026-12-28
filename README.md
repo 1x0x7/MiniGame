@@ -9,8 +9,11 @@
 | | 게임 | 설명 | 조작 |
 |---|---|---|---|
 | <img src="games/toktok-beat/thumbnail.svg" width="200" alt="톡톡비트 화면"> | **톡톡비트** | 떨어지는 젤리를 음악에 맞춰 치는 60초 리듬게임. 난이도는 쉬움과 보통 | `D` `F` `J` `K` 또는 레인 터치, `Esc`로 일시정지 |
+| <img src="games/moon-rabbit/thumbnail.png" width="200" alt="달토끼 떡방아 화면"> | **달토끼 떡방아** | 두 버튼으로 달토끼와 떡을 찧는 리듬게임. 초승달(쉬움), 반달(보통), 보름달(어려움) 세 곡 | `F` `J`, `←` `→` 또는 화면 왼쪽·오른쪽 터치, `Esc`로 일시정지 |
 | <img src="games/hamburger/thumbnail.png" width="200" alt="햄버거 가게 화면"> | **햄버거 가게** | 동물 손님의 주문대로 햄버거를 만들고, 번 돈으로 재료와 메뉴를 늘려 가게를 키우는 게임 | 마우스나 터치로 누르고 끌기. 휴대폰은 가로로 돌려서 플레이 |
 | <img src="games/sample/thumbnail.svg" width="200" alt="5초 탭 화면"> | **5초 탭** | 5초 동안 버튼을 최대한 많이 누르기. 새 게임을 만들 때 참고하는 예제이기도 합니다 | 클릭, 터치, `Space`, `Enter` |
+
+리듬게임은 소리를 켜고 하세요. 노트와 소리가 어긋나면 게임 시작 화면의 "싱크"(톡톡비트)나 "박자 맞춤"(달토끼 떡방아)으로 조절할 수 있습니다.
 
 최고 점수와 진행 상황은 사용 중인 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라집니다.
 
@@ -61,4 +64,4 @@ CLAUDE.md         개발 규칙
 ## 글꼴
 
 - 햄버거 가게: [Galmuri](games/hamburger/css/fonts/LICENSE-Galmuri.txt) (SIL Open Font License 1.1)
-- 톡톡비트: [Jua](games/toktok-beat/fonts/OFL.txt) (SIL Open Font License 1.1)
+- 톡톡비트, 달토끼 떡방아: [Jua](games/toktok-beat/fonts/OFL.txt) (SIL Open Font License 1.1)
