@@ -38,6 +38,7 @@ index.html        사이트 첫 페이지
 assets/           사이트의 목록 화면, 주소 처리, 게임 실행
 games.json        게임 목록
 games/<slug>/     게임마다 폴더 하나
+vercel.json       배포 설정
 CLAUDE.md         개발 규칙
 ```
 
