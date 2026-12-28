@@ -1,11 +1,12 @@
 # MiniGame
 
-빌드 없는 HTML/CSS/JS 미니게임 모음 SPA. Cloudflare Pages에 저장소 루트를 그대로 배포한다.
+빌드 없는 HTML/CSS/JS 미니게임 모음 SPA. Vercel에 저장소 루트를 그대로 배포한다.
 
 ## 구조
 - `index.html`, `assets/`: 사이트 (목록, 주소 처리, iframe 실행)
 - `games.json`: 목록. `slug`, `title`, `description`, `thumbnail`(게임 폴더 기준 경로)
 - `games/<slug>/index.html`: 게임. `/<slug>/<sub>` 주소는 `index.html#/<sub>`로 열린다.
+- `vercel.json`: 파일이 없는 주소를 `index.html`로 보낸다. `cleanUrls`는 켜지 않는다(게임의 상대 경로가 깨진다).
 - `404.html`을 만들지 않는다. 있으면 모든 주소를 `index.html`로 보내는 동작이 꺼진다.
 
 ## 게임 규칙
@@ -22,4 +23,4 @@
 - 뒤로 가기는 사이트가 해시를 바꿔 알려 주므로 `hashchange`만 처리하면 된다.
 
 ## 로컬 실행
-`npx wrangler pages dev .` (배포 환경과 주소 처리 방식이 같다)
+`npx wrangler pages dev .` (파일이 없는 주소를 배포 환경처럼 `index.html`로 보낸다)
