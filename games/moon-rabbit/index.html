@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>달토끼 떡방아</title>
+<meta name="claude:search" content="두 마리 달토끼가 떡메로 떡을 치는 리듬 미니게임. 음악에 맞춰 왼쪽(F)과 오른쪽(J) 두 버튼을 누르고, 끝나면 점수와 완성한 인절미 개수를 본다. 주홍빛 하늘과 큰 보름달, 절구 그림. A two-button browser rhythm game with moon rabbits pounding rice cake, similar to Taiko.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="stage">
+<canvas id="cv" role="img" aria-label="보름달 아래에서 두 토끼가 절구에 떡을 치는 장면"></canvas>
+<div id="top"><h1 id="head">달토끼 떡방아</h1><p id="sub">박자에 맞춰 떡을 쳐 주세요</p></div>
+<div id="hud" hidden><div id="score" class="num">0</div><button id="stop">일시정지</button></div>
+<section id="panel">
+<div id="menu"><div id="songs"></div>
+<div class="row"><p>떡이 가운데 동그라미에 닿을 때 <kbd class="l">F</kbd> <kbd class="r">J</kbd> 또는 화면 왼쪽·오른쪽을 누르세요.</p>
+<div class="sync"><span>박자 맞춤</span><button id="minus" aria-label="10밀리초 빠르게">−</button><output id="off">0ms</output><button id="plus" aria-label="10밀리초 늦게">+</button></div></div></div>
+<div id="result" hidden><dl id="stats"></dl>
+<div class="row"><p id="tip"></p><div class="row" style="margin:0;gap:8px"><button id="fix">박자 맞춤에 반영</button><button id="list">곡 고르기</button><button id="again">다시 하기</button></div></div></div>
+</section>
+<div id="pads" hidden><div class="l">F</div><div class="r">J</div></div>
+<div id="pause" hidden><h2>잠깐 쉬는 중</h2><button id="resume">이어 하기</button><button id="retry">처음부터</button><button id="quit">그만하기</button></div>
+</main>
+<script src="game.js"></script></body></html>

@@ -43,3 +43,4 @@ output{min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-height:560px){.view{padding-block:8px}#logo{height:clamp(48px,14vh,80px)}.box{gap:6px}.go{min-height:48px}.cast{flex-basis:70px;min-height:50px}#how{display:none}.seg label{padding:4px}#grade img{height:72px}#note{min-height:30px}#note img{height:28px}}
 @media(max-height:430px){.box{max-width:680px}#menu .box{grid-template-columns:1fr 1fr;align-items:center}#menu .go{order:-1}#menu .set{grid-column:auto}#result .cast{display:none}#grade img{height:46px}#total{font-size:28px}#note{min-height:22px}#note img{height:22px}#result{justify-content:safe center;gap:4px}#result .box{grid-template-columns:repeat(3,1fr);margin-top:8px}#stats,#tip{grid-column:1/-1}.two{grid-column:2/4}#fix[hidden]+.two{grid-column:1/-1}}
+@media(min-height:500px) and (max-height:560px) and (orientation:portrait){#how{display:block}}

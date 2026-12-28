@@ -1,0 +1,45 @@
+@font-face{font-family:Jua;src:url(fonts/jua.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--plum:#3d0f1d;--plum2:#5a1a2b;--cream:#fff1cf;--jade:#35c2a8;--gold:#ffc93c;--red:#e4572e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--plum);color:var(--cream);font:16px/1.5 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
+#stage{position:relative;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#stage.play{touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1,h2,b,button,.num{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
+[hidden]{display:none!important}
+#top{position:absolute;inset:0 0 auto;padding:clamp(18px,6vh,60px) 16px 0;text-align:center;color:var(--plum);pointer-events:none}
+h1{margin:0;font-size:clamp(32px,min(9vw,8vh),52px);line-height:1.05}
+#top p{margin:6px 0 0}
+#hud{position:absolute;inset:12px 16px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#score{font-size:28px;line-height:44px;color:#fff;background:var(--plum);border-radius:22px;padding:0 18px;font-variant-numeric:tabular-nums}
+#panel{position:absolute;inset:auto 0 0;padding:16px max(16px,calc(50% - 440px)) 18px}
+button{font-size:18px;color:var(--plum);background:var(--cream);border:0;border-radius:14px;min-height:44px;padding:0 18px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#fff}
+:focus-visible{outline:3px solid var(--jade);outline-offset:3px}
+#hud button{pointer-events:auto;background:var(--plum);color:var(--cream)}
+#songs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#songs button{display:grid;grid-template-columns:48px 1fr;gap:0 12px;align-items:center;text-align:left;padding:12px 14px;border-radius:18px}
+#songs svg{grid-row:span 2;width:48px;height:48px}
+#songs b{font-size:23px;line-height:1.15}
+#songs span{font:14px/1.35 Jua,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-top:12px}
+.row p{margin:0}
+kbd{font:17px Jua,sans-serif;display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;color:var(--plum)}
+.l{background:var(--jade)}.r{background:var(--gold)}
+.sync{display:flex;align-items:center;gap:8px}
+.sync button{width:44px;padding:0;background:var(--plum2);color:var(--cream)}
+.sync output{min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+#pads{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 max(12px,calc(50% - 440px)) 14px;pointer-events:none}
+#pads div{height:62px;border-radius:18px;display:grid;place-items:center;font:24px Jua,sans-serif;color:var(--plum)}
+#pads .on{transform:translateY(3px);filter:brightness(1.25)}
+#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;text-align:center}
+#stats dt{font-size:14px}#stats dd{margin:0;font:28px/1.1 Jua,sans-serif;font-variant-numeric:tabular-nums}
+#pause{position:absolute;inset:0;background:#3d0f1dd9;display:grid;place-content:center;gap:12px;text-align:center}
+#pause h2{margin:0 0 6px;font-size:36px}
+@media(max-width:600px) and (orientation:portrait){#songs{grid-template-columns:1fr;gap:8px}#songs button{padding:7px 14px}#songs svg{width:40px;height:40px}.sync{width:100%;justify-content:space-between}.sync>span{flex:1}}
+@media(max-height:480px){#songs span,#menu .row p{display:none}#pads div{height:42px}.row{margin-top:6px}#panel{padding-block:8px}}
+@media(max-width:600px){#result .row .row{width:100%;flex-wrap:nowrap}#result .row button{flex:1 1 auto;font-size:16px;padding:0 8px}}
+@media(max-height:560px) and (orientation:portrait){#songs span{display:none}}
+@media(max-height:560px){#top{padding-top:10px}#top p{display:inline-block;background:var(--cream);border-radius:12px;padding:0 10px;margin-top:3px}}
+@media(max-height:480px),(max-height:560px) and (orientation:portrait){#songs svg{grid-row:auto}}

@@ -16,5 +16,11 @@
     "title": "톡톡비트",
     "description": "떨어지는 젤리를 음악에 맞춰 톡톡 치는 60초 리듬게임.",
     "thumbnail": "thumbnail.svg"
+  },
+  {
+    "slug": "moon-rabbit",
+    "title": "달토끼 떡방아",
+    "description": "두 버튼으로 달토끼와 떡을 찧는 리듬게임. 세 곡이 있어요.",
+    "thumbnail": "thumbnail.png"
   }
 ]
